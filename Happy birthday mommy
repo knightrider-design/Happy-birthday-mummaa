@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: #0f0f0f;
+    color: #f5f5f5;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+}
+
+.container {
+    margin-top: 120px;
+    padding: 20px;
+}
+
+h1 {
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.5;
+}
+
+button {
+    margin-top: 40px;
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    background: #ffffff;
+    color: #000;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.fade {
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.show {
+    opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="text" class="fade"></h1>
+    <button onclick="next()">Continue</button>
+</div>
+
+<audio id="music" loop>
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid">
+</audio>
+
+<script>
+let lines = [
+"Hey...",
+"shayad aaj ka din aapke liye normal ho...",
+"lekin kisi ke liye aaj ka din bahut special hai...",
+"kyunki aaj aapka birthday hai ✨",
+"",
+"sach bolun...",
+"aap jitni simple hain...",
+"utni hi special bhi hain 💖",
+"",
+"aapki smile...",
+"sach me bahut achi lagti hai 😊",
+"",
+"dua hai ki aap hamesha khush rahein...",
+"aur aise hi muskurati rahein ✨",
+"",
+"Happy Birthday... 🎂",
+"mommy 💖"
+];
+
+let i = 0;
+
+function showText(text){
+    let el = document.getElementById("text");
+    el.classList.remove("show");
+    
+    setTimeout(()=>{
+        el.innerHTML = text;
+        el.classList.add("show");
+    },500);
+}
+
+function next(){
+    if(i == 5){
+        document.getElementById("music").play();
+    }
+
+    if(i < lines.length){
+        showText(lines[i]);
+        i++;
+    }
+}
+</script>
+
+</body>
+</html>
